@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surface Area</title>
+
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+        font-family: Arial, sans-serif;
+        color:white;
+        overflow-x:hidden;
+    }
+
+    /* 🌌 Animated BG */
+    body::before{
+        content:"";
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:radial-gradient(circle at 20% 30%, #00eaff33, transparent 60%),
+                   radial-gradient(circle at 80% 70%, #b400ff22, transparent 70%),
+                   #05060a;
+        z-index:-2;
+    }
+
+    /* ✨ Moving Particle Layer */
+    #particles{
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        z-index:-1;
+    }
+
+    header{
+        text-align:center;
+        padding:25px 0;
+    }
+    h1{
+        font-size:40px;
+        letter-spacing:3px;
+       text-shadow:0 0 15px #00eaff; 
+        text-align:center;
+        
+        
+    }
+    .search-box{
+        width:90%;
+        max-width:400px;
+        margin:20px auto;
+        display:flex;
+        justify-content:center;
+    }
+    .search-box input{
+        width:100%;
+        padding:12px 15px;
+        border-radius:8px;
+        border:none;
+        outline:none;
+        font-size:16px;
+        background:#0e1625;
+        color:#00eaff;
+        border:1px solid #00eaff55;
+        box-shadow:0 0 10px #00eaff55;
+    }
+
+    .container{
+        width:100%;
+        margin:auto;
+        margin-top:0px;
+        display:grid;
+        grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+        gap:20px;
+    }
+    /* page content demo */
+    .container{
+      position: relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+      z-index:1;
+    }
+    
+    .img-container{ width:260px; height:260px; border-radius:14px; overflow:hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.6); }
+    .img-container img{ width:100%; height:100%; object-fit:cover; display:block; }
+    /* LOGO WRAPPER */
+.logo-wrap{
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+ .menu-side .big{
+      width:100%;
+      height:180px;
+      border-radius:12px;
+      overflow:hidden;
+      background: linear-gradient(135deg, rgba(110,231,183,0.06), rgba(110,231,183,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--accent);
+      font-weight:700;
+      font-size:18px;
+      padding:18px;
+    }
+
+    .card{
+        background:#0d1220cc;
+        padding:20px;
+        border-radius:12px;
+        text-align:center;
+        transition:0.3s;
+        border:1px solid #00eaff33;
+        box-shadow:0 0 15px #00eaff22;
+        backdrop-filter:blur(6px);
+    }
+    .card:hover{
+        background:#141b2fdd;
+        transform:translateY(-8px);
+        box-shadow:0 0 25px #00eaff55;
+    }
+    .card h3{
+        margin:10px 0;
+        font-size:20px;
+        text-shadow:0 0 8px #b400ff;
+    }
+    .card a{
+        display:inline-block;
+        margin-top:12px;
+        padding:10px 18px;
+        background:linear-gradient(90deg, #00eaff, #b400ff);
+        color:white;
+        border-radius:8px;
+        text-decoration:none;
+        font-size:15px;
+        font-weight:bold;
+        box-shadow:0 0 15px #00eaff99;
+    }
+    .card a:hover{
+        opacity:0.85;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- ⭐ Particle Canvas -->
+<canvas id="particles"></canvas>
+
+
+
+<!-- MAIN CONTENT (demo) -->
+  <div class="container" id="pageContent">
+     <h1>UPCOMING</h1>
+       </div>
+  
+<script>
+function filterTools(){
+    let value = document.getElementById("search").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        let name = card.getAttribute("data-name");
+
+        if(name.includes(value)){
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+
+/* ⭐ Particle Animation */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let w, h;
+function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+for(let i=0;i<90;i++){
+    particles.push({
+        x:Math.random()*w,
+        y:Math.random()*h,
+        r:Math.random()*2 + 1,
+        dx:Math.random()*1 - 0.5,
+        dy:Math.random()*1 - 0.5
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,w,h);
+
+    particles.forEach(p=>{
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x < 0 || p.x > w) p.dx *= -1;
+        if(p.y < 0 || p.y > h) p.dy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="rgba(0,234,255,0.8)";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
